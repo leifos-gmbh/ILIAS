@@ -411,8 +411,11 @@ class ilUserImportParser extends ilSaxParser
                 if (isset($a_attribs['Language'])) {
                     $this->contained_tags[] = 'Language';
                 }
-                $this->user_obj->setLanguage($a_attribs['Language'] ?? '');
-                $this->user_obj->setImportId($a_attribs['Id'] ?? '');
+                $this->userObj->setLanguage($a_attribs["Language"] ?? '');
+                // begin-patch bghw veda
+                //$this->userObj->setImportId($a_attribs["Id"]);
+                $this->userObj->setImportId($a_attribs['ImportId'] ?? '');
+                // end-patch bghw veda
                 $this->action = isset($a_attribs['Action'])
                     ? $a_attribs['Action']
                     : 'Insert';

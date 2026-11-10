@@ -16,6 +16,8 @@
 		<event type="raise" id="delete" />
 		<event type="raise" id="undelete" />
 		<event type="listen" id="components/ILIAS/ILIASObject" />
+		<event type="raise" id="afterCloning" />
+		<event type="raise" id="afterCloningDependencies" />
 	</events>
 	<logging />
 	<web_access_checker>

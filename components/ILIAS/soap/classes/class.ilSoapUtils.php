@@ -333,7 +333,7 @@ class ilSoapUtils extends ilSoapAdministration
 
          // begin-patch bghw veda
         $GLOBALS['DIC']['ilAppEventHandler']->raise(
-            'Services/Object',
+            'components/ILIAS/ILIASObject',
             'afterCloning',
             [
                 'source_id' => $source_id,
@@ -365,7 +365,7 @@ class ilSoapUtils extends ilSoapAdministration
 
          // begin-patch bghw veda
         $GLOBALS['DIC']['ilAppEventHandler']->raise(
-            'Services/Object',
+            'components/ILIAS/ILIASObject',
             'afterCloningDependencies',
             [
                 'source_id' => $source_id,

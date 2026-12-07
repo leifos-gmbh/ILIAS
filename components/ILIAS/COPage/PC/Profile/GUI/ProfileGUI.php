@@ -16,31 +16,60 @@
  *
  *********************************************************************/
 
+namespace ILIAS\COPage\PC\Profile\GUI;
+
 use ILIAS\User\Profile\PersonalProfileGUI;
+use ILIAS\COPage\PC\Definition\GUI\PageContentGUIInterface;
+use ILIAS\Language\Language;
+use ILIAS\HTTP\GlobalHttpState;
+use ilToolbarGUI;
+use ilCtrlInterface;
+use ilGlobalTemplateInterface;
+use ilPropertyFormGUI;
+use ilRadioGroupInputGUI;
+use ilRadioOption;
 
 /**
  * Class ilPCProfileGUI
  * Handles user commands on personal data
  * @author Jörg Lützenkirchen <luetzenkirchen@leifos.com>
  */
-class ilPCProfileGUI extends ilPageContentGUI
+class ProfileGUI implements PageContentGUIInterface
 {
-    protected \ILIAS\HTTP\Services $http;
     protected ilToolbarGUI $toolbar;
+    protected ilGlobalTemplateInterface $tpl;
+    protected ilCtrlInterface $ctrl;
 
     public function __construct(
-        ilPageObject $a_pg_obj,
-        ?ilPageContent $a_content_obj,
-        string $a_hier_id,
-        string $a_pc_id = ""
+        protected Language $lng,
+        protected GlobalHttpState $http,
+        protected DOMAdapter $dom_adapter
     ) {
         global $DIC;
 
-        $this->tpl = $DIC["tpl"];
+        $this->tpl = $DIC->ui()->mainTemplate();
         $this->ctrl = $DIC->ctrl();
         $this->toolbar = $DIC->toolbar();
-        $this->http = $DIC->http();
-        parent::__construct($a_pg_obj, $a_content_obj, $a_hier_id, $a_pc_id);
+    }
+
+    public function hasInsertCommand(): bool
+    {
+        return true;
+    }
+
+    public function getInsertCommand(): string
+    {
+        return 'insert';
+    }
+
+    public function hasEditCommand(): bool
+    {
+        return true;
+    }
+
+    public function getEditCommand(): string
+    {
+        return 'edit';
     }
 
     public function executeCommand(): void
@@ -53,7 +82,23 @@ class ilPCProfileGUI extends ilPageContentGUI
 
         switch ($next_class) {
             default:
-                $this->$cmd();
+                switch ($cmd) {
+                    case $this->getInsertCommand():
+                        $this->insert();
+                        break;
+
+                    case $this->getEditCommand():
+                        $this->edit();
+                        break;
+
+                    case 'create':
+                        $this->create();
+                        break;
+
+                    case 'update':
+                        $this->update();
+                        break;
+                }
                 break;
         }
     }
@@ -133,12 +178,14 @@ class ilPCProfileGUI extends ilPageContentGUI
         if ($a_insert) {
             $mode->setValue("inherit");
         } else {
-            $mode_value = $this->content_obj->getMode();
+            // TODO where to get the node from?
+            $mode_value = $this->dom_adapter->getMode();
             $mode->setValue($mode_value);
 
             $prefs = array();
             if ($mode_value == "manual") {
-                foreach ($this->content_obj->getFields() as $name) {
+                // TODO where to get the node from?
+                foreach ($this->dom_adapter->getFields() as $name) {
                     $prefs["public_" . $name] = true;
                 }
             }
@@ -181,12 +228,14 @@ class ilPCProfileGUI extends ilPageContentGUI
     {
         $form = $this->initForm(true);
         if ($form->checkInput()) {
-            $this->content_obj = new ilPCProfile($this->getPage());
-            $this->content_obj->create($this->pg_obj, $this->hier_id, $this->pc_id);
-            $this->content_obj->setFields(
+            // TODO where to get these IDs?
+            $new_node = $this->dom_adapter->create($this->hier_id, $this->pc_id);
+            $this->dom_adapter->setFields(
+                $new_node,
                 $form->getInput("mode"),
                 $this->getFieldsValues()
             );
+            // TODO also needs a service for the page?
             $this->updated = $this->pg_obj->update();
             if ($this->updated === true) {
                 $this->ctrl->returnToParent($this, "jump" . $this->hier_id);
@@ -203,7 +252,8 @@ class ilPCProfileGUI extends ilPageContentGUI
     {
         $form = $this->initForm(true);
         if ($form->checkInput()) {
-            $this->content_obj->setFields(
+            $this->dom_adapter->setFields(
+                // TODO where to get the node from?
                 $form->getInput("mode"),
                 $this->getFieldsValues()
             );

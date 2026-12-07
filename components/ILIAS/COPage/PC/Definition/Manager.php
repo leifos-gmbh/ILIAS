@@ -24,6 +24,7 @@ use ILIAS\COPage\PC\Definition\Legacy\Repository as LegacyRepository;
 
 class Manager
 {
+    // TODO ideally, this injects the different environments. Split into domain and gui already here?
     public function __construct(
         protected Repository $repository,
         protected LegacyRepository $legacy_repository

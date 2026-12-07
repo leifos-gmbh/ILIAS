@@ -27,10 +27,10 @@ interface DomainDefinitionInterface
 {
     public function isEnabledByDefault(): bool;
 
-    public function resources(): ResourcesInterface;
+    public function resources(): ?ResourcesInterface;
 
     // TODO better name
-    public function handler(): HandlerInterface;
+    public function handler(): ?HandlerInterface;
 
     public function modelProvider(): ?PageComponentModelProvider;
 }

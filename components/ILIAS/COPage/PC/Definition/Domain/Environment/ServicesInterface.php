@@ -20,9 +20,6 @@ declare(strict_types=1);
 
 namespace ILIAS\COPage\PC\Definition\Domain\Environment;
 
-use ILIAS\COPage\Page\PageContentManager;
-
 interface ServicesInterface
 {
-    public function pageContentManager(): PageContentManager;
 }

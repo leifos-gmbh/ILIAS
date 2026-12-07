@@ -43,7 +43,7 @@ class DomainDefinition implements DomainDefinitionInterface
         return $this->def_enabled;
     }
 
-    public function resources(): ResourcesInterface
+    public function resources(): ?ResourcesInterface
     {
         return new Resources(
             $this->environment->context()->outputMode(),
@@ -52,7 +52,7 @@ class DomainDefinition implements DomainDefinitionInterface
     }
 
     // TODO better name
-    public function handler(): HandlerInterface
+    public function handler(): ?HandlerInterface
     {
         return new DomainHandler(
             $this->environment,

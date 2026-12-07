@@ -38,6 +38,7 @@ class PCFactory
         $this->log = $DIC->copage()->internal()->domain()->log();
     }
 
+    // TODO can I take out the definition stuff here? That's probably necessary in the long run to avoid circular dependencies.
     public function getByNode(
         ?\DOMNode $node,
         \ilPageObject $page_object

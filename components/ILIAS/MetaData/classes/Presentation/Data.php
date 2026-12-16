@@ -25,6 +25,7 @@ use ILIAS\MetaData\Elements\Data\Type;
 use ILIAS\MetaData\DataHelper\DataHelperInterface;
 use ILIAS\MetaData\Vocabularies\Slots\Identifier as SlotIdentifier;
 use ILIAS\MetaData\Vocabularies\Dispatch\Presentation\PresentationInterface as VocabulariesPresentation;
+use ILIAS\MetaData\PresentationUtilities\UtilitiesInterface;
 
 class Data implements DataInterface
 {

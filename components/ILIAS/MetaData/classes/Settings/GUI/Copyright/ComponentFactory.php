@@ -24,7 +24,7 @@ use ILIAS\UI\Factory as UIFactory;
 use ILIAS\Refinery\Factory as Refinery;
 use ILIAS\UI\Component\Input\Container\Form\Standard as Form;
 use ILIAS\UI\Component\Prompt\State\State as PromptState;
-use ILIAS\MetaData\Presentation\UtilitiesInterface as Presentation;
+use ILIAS\MetaData\PresentationUtilities\UtilitiesInterface as Presentation;
 use ILIAS\MetaData\Copyright\EntryInterface;
 use ILIAS\Data\URI;
 use ILIAS\Data\Factory as DataFactory;

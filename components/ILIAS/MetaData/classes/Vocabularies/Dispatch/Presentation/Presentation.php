@@ -26,7 +26,7 @@ use ILIAS\MetaData\Vocabularies\Controlled\RepositoryInterface as ControlledRepo
 use ILIAS\MetaData\Vocabularies\Standard\RepositoryInterface as StandardRepository;
 use ILIAS\MetaData\Vocabularies\VocabularyInterface;
 use ILIAS\MetaData\Vocabularies\Type;
-use ILIAS\MetaData\Presentation\UtilitiesInterface as PresentationUtilities;
+use ILIAS\MetaData\PresentationUtilities\UtilitiesInterface as PresentationUtilities;
 use ILIAS\MetaData\Vocabularies\Slots\Identifier as SlotIdentifier;
 
 class Presentation implements PresentationInterface

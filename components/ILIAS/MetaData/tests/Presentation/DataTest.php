@@ -27,10 +27,11 @@ use ILIAS\MetaData\Elements\Data\Type;
 use ILIAS\MetaData\Elements\Data\NullData;
 use ILIAS\MetaData\DataHelper\NullDataHelper;
 use ILIAS\MetaData\Vocabularies\Dispatch\Presentation\NullPresentation as NullVocabulariesPresentation;
-use ILIAS\MetaData\Presentation\UtilitiesInterface as PresentationUtilities;
+use ILIAS\MetaData\PresentationUtilities\UtilitiesInterface as PresentationUtilities;
 use ILIAS\MetaData\Vocabularies\Slots\Identifier as SlotIdentifier;
 use ILIAS\MetaData\Vocabularies\Dispatch\Presentation\NullLabelledValue;
 use ILIAS\MetaData\Vocabularies\Slots\Identifier;
+use ILIAS\MetaData\PresentationUtilities\NullUtilities;
 
 class DataTest extends TestCase
 {

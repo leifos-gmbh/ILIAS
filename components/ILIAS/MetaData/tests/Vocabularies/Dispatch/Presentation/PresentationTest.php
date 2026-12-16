@@ -21,8 +21,8 @@ declare(strict_types=1);
 namespace ILIAS\MetaData\Vocabularies\Dispatch\Presentation;
 
 use PHPUnit\Framework\TestCase;
-use ILIAS\MetaData\Presentation\UtilitiesInterface as PresentationUtilities;
-use ILIAS\MetaData\Presentation\NullUtilities;
+use ILIAS\MetaData\PresentationUtilities\UtilitiesInterface as PresentationUtilities;
+use ILIAS\MetaData\PresentationUtilities\NullUtilities;
 use ILIAS\MetaData\Vocabularies\Type;
 use ILIAS\MetaData\Vocabularies\VocabularyInterface;
 use ILIAS\MetaData\Vocabularies\NullVocabulary;

@@ -18,7 +18,7 @@
 
 declare(strict_types=1);
 
-namespace ILIAS\MetaData\Presentation;
+namespace ILIAS\MetaData\PresentationUtilities;
 
 use ILIAS\Data\DateFormat\DateFormat;
 use ILIAS\Refinery\Factory as Refinery;

@@ -23,7 +23,7 @@ namespace ILIAS\MetaData\OERHarvester\ControlCenter\Content;
 use ILIAS\MetaData\OERHarvester\ControlCenter\State\Status;
 use ILIAS\UI\Factory as UIFactory;
 use ILIAS\MetaData\OERHarvester\ControlCenter\State\StateInfoInterface;
-use ILIAS\MetaData\Presentation\UtilitiesInterface as PresentationUtilities;
+use ILIAS\MetaData\PresentationUtilities\UtilitiesInterface as PresentationUtilities;
 use ILIAS\UI\Component\Chart\ScaleBar;
 use ILIAS\UI\Component\MessageBox\MessageBox;
 use ILIAS\UI\Component\Button\Button;

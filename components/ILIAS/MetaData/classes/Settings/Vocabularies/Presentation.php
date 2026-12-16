@@ -21,7 +21,7 @@ declare(strict_types=1);
 namespace ILIAS\MetaData\Settings\Vocabularies;
 
 use ILIAS\MetaData\Presentation\ElementsInterface as ElementsPresentation;
-use ILIAS\MetaData\Presentation\UtilitiesInterface as PresentationUtilities;
+use ILIAS\MetaData\PresentationUtilities\UtilitiesInterface as PresentationUtilities;
 use ILIAS\MetaData\Vocabularies\Dispatch\Presentation\PresentationInterface as VocabPresentation;
 use ILIAS\MetaData\Vocabularies\VocabularyInterface;
 use ILIAS\MetaData\Vocabularies\Type as VocabType;

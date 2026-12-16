@@ -26,7 +26,7 @@ use ILIAS\UI\Factory as UIFactory;
 use ILIAS\Data\Factory as DataFactory;
 use ILIAS\MetaData\OERHarvester\ControlCenter\Http\LinkFactoryInterface;
 use ILIAS\UI\Component\Prompt\Prompt;
-use ILIAS\MetaData\Presentation\UtilitiesInterface as PresentationUtilities;
+use ILIAS\MetaData\PresentationUtilities\UtilitiesInterface as PresentationUtilities;
 
 class ComponentFactory implements ComponentFactoryInterface
 {

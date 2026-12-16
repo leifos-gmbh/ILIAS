@@ -28,6 +28,7 @@ use ILIAS\MetaData\Structure\Definitions\DefinitionInterface;
 use ILIAS\MetaData\Elements\Data\Type;
 use ILIAS\MetaData\Elements\Base\NullBaseElement;
 use ILIAS\MetaData\Structure\Definitions\NullDefinition;
+use ILIAS\MetaData\PresentationUtilities\NullUtilities;
 
 class ElementsTest extends TestCase
 {

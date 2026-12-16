@@ -21,7 +21,7 @@ declare(strict_types=1);
 namespace ILIAS\MetaData\Editor\Presenter;
 
 use ILIAS\Data\DateFormat\DateFormat;
-use ILIAS\MetaData\Presentation\UtilitiesInterface as PresentationUtilities;
+use ILIAS\MetaData\PresentationUtilities\UtilitiesInterface as PresentationUtilities;
 
 class Utilities implements UtilitiesInterface
 {

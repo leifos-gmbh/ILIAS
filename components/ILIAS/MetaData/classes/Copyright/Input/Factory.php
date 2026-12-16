@@ -22,7 +22,7 @@ namespace ILIAS\MetaData\Copyright\Input;
 
 use ILIAS\MetaData\Copyright\RepositoryInterface;
 use ILIAS\MetaData\Copyright\Identifiers\HandlerInterface;
-use ILIAS\MetaData\Presentation\UtilitiesInterface as Presentation;
+use ILIAS\MetaData\PresentationUtilities\UtilitiesInterface as Presentation;
 use ILIAS\UI\Factory as UIFactory;
 use ILIAS\Refinery\Factory as Refinery;
 

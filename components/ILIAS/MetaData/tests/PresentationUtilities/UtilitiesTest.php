@@ -18,7 +18,7 @@
 
 declare(strict_types=1);
 
-namespace ILIAS\MetaData\Presentation;
+namespace ILIAS\MetaData\PresentationUtilities;
 
 use PHPUnit\Framework\TestCase;
 use ILIAS\Data\DateFormat\DateFormat;

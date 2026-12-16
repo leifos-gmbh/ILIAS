@@ -30,6 +30,7 @@ use ILIAS\MetaData\Manipulator\Services\Services as ManipulatorServices;
 use ILIAS\MetaData\Copyright\Services\Services as CopyrightServices;
 use ILIAS\MetaData\DataHelper\Services\Services as DataHelperServices;
 use ILIAS\MetaData\Presentation\Services\Services as PresentationServices;
+use ILIAS\MetaData\PresentationUtilities\Services\Services as PresentationUtilitiesServices;
 use ILIAS\MetaData\XML\Services\Services as XMLServices;
 use ILIAS\MetaData\OERHarvester\Services\Services as OERHarvesterServices;
 use ILIAS\MetaData\Search\Services\Services as SearchServices;
@@ -42,6 +43,7 @@ class InternalServices
     protected StructureServices $structure_services;
     protected DataHelperServices $data_helper_services;
     protected PresentationServices $presentation_services;
+    protected PresentationUtilitiesServices $presentation_utilities_services;
     protected RepositoryServices $repository_services;
     protected VocabulariesServices $vocabularies_services;
     protected EditorServices $editor_services;
@@ -65,10 +67,14 @@ class InternalServices
             $this->path_services,
             $this->structure_services
         );
+        $this->presentation_utilities_services = new PresentationUtilitiesServices(
+            $this->dic
+        );
         $this->copyright_services = new CopyrightServices(
             $this->dic,
             $this->search_services,
-            $this->path_services
+            $this->path_services,
+            $this->presentation_utilities_services
         );
         $this->vocabularies_services = new VocabulariesServices(
             $this->dic,
@@ -79,7 +85,8 @@ class InternalServices
         $this->presentation_services = new PresentationServices(
             $this->dic,
             $this->data_helper_services,
-            $this->vocabularies_services
+            $this->vocabularies_services,
+            $this->presentation_utilities_services
         );
         $this->repository_services = new RepositoryServices(
             $this->dic,
@@ -98,7 +105,7 @@ class InternalServices
         );
         $this->oer_harvester_services = new OERHarvesterServices(
             $this->dic,
-            $this->presentation_services,
+            $this->presentation_utilities_services,
             $this->copyright_services,
             $this->path_services,
             $this->repository_services,
@@ -140,6 +147,11 @@ class InternalServices
     public function dataHelper(): DataHelperServices
     {
         return $this->data_helper_services;
+    }
+
+    public function presentationUtilities(): PresentationUtilitiesServices
+    {
+        return $this->presentation_utilities_services;
     }
 
     public function presentation(): PresentationServices

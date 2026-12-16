@@ -25,7 +25,7 @@ use ilGlobalTemplateInterface;
 use ilCtrlInterface;
 use ILIAS\UI\Factory as UIFactory;
 use ILIAS\UI\Renderer as UIRenderer;
-use ILIAS\MetaData\Presentation\UtilitiesInterface as PresentationUtilities;
+use ILIAS\MetaData\PresentationUtilities\UtilitiesInterface as PresentationUtilities;
 use ILIAS\MetaData\OERHarvester\ControlCenter\State\StateInfoFetcherInterface;
 use ILIAS\MetaData\OERHarvester\ControlCenter\State\StateInfoInterface;
 use ILIAS\MetaData\OERHarvester\ControlCenter\State\Action;

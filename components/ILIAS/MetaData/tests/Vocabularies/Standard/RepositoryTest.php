@@ -30,8 +30,8 @@ use ILIAS\MetaData\Vocabularies\NullVocabulary;
 use ILIAS\MetaData\Vocabularies\Slots\Identifier as SlotIdentifier;
 use ILIAS\MetaData\Vocabularies\Standard\Assignment\AssignmentsInterface;
 use ILIAS\MetaData\Vocabularies\Standard\Assignment\NullAssignments;
-use ILIAS\MetaData\Presentation\UtilitiesInterface as PresentationUtilities;
-use ILIAS\MetaData\Presentation\NullUtilities;
+use ILIAS\MetaData\PresentationUtilities\UtilitiesInterface as PresentationUtilities;
+use ILIAS\MetaData\PresentationUtilities\NullUtilities;
 use ILIAS\MetaData\Vocabularies\Slots\Identifier;
 
 class RepositoryTest extends TestCase

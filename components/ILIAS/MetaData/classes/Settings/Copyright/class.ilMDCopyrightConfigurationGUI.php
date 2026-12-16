@@ -83,7 +83,7 @@ class ilMDCopyrightConfigurationGUI
         $this->renderer = $internal->copyright()->renderer();
         $this->repository = $internal->copyright()->repository();
         $this->component_factory = new ComponentFactory(
-            $internal->presentation()->utilities(),
+            $internal->presentationUtilities()->utilities(),
             $DIC->ui()->factory(),
             $DIC->refinery(),
             new DataFactory()

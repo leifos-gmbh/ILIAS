@@ -43,6 +43,7 @@ use ILIAS\MetaData\Editor\Observers\ObserverHandler;
 use ILIAS\MetaData\Editor\Observers\ObserverHandlerInterface;
 use ILIAS\MetaData\Manipulator\Services\Services as ManipulatorServices;
 use ILIAS\MetaData\Presentation\Services\Services as PresentationServices;
+use ILIAS\MetaData\PresentationUtilities\Services\Services as PresentationUtilitiesServices;
 use ILIAS\MetaData\Vocabularies\Services\Services as VocabulariesServices;
 use ILIAS\MetaData\Editor\Vocabulary\AdapterInterface as VocabularyAdapterInterface;
 use ILIAS\MetaData\Editor\Vocabulary\Adapter as VocabularyAdapter;
@@ -64,6 +65,7 @@ class InternalServices
         protected RepositoryServices $repository_services,
         protected ManipulatorServices $manipulator_services,
         protected PresentationServices $presentation_services,
+        protected PresentationUtilitiesServices $presentation_utilities_services,
         protected VocabulariesServices $vocabularies_services
     ) {
     }
@@ -72,10 +74,10 @@ class InternalServices
     {
         return $this->presenter ??= new Presenter(
             new Utilities(
-                $this->presentation_services->utilities()
+                $this->presentation_utilities_services->utilities()
             ),
             $data = new Data(
-                $this->presentation_services->utilities(),
+                $this->presentation_utilities_services->utilities(),
                 $this->presentation_services->data(),
                 $this->vocabularies_services->presentation()
             ),
@@ -90,12 +92,12 @@ class InternalServices
 
     public function dictionary(): DictionaryInterface
     {
-        return $this->dictionary ??= (new LOMDictionaryInitiator(
+        return $this->dictionary ??= new LOMDictionaryInitiator(
             new TagFactory($this->path_services->pathFactory()),
             $this->path_services->pathFactory(),
             $this->path_services->navigatorFactory(),
             $this->structure_services->structure()
-        ))->get();
+        )->get();
     }
 
     public function linkFactory(): LinkFactoryInterface

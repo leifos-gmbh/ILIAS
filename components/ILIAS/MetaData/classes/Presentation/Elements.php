@@ -26,6 +26,7 @@ use ILIAS\MetaData\Elements\ElementInterface;
 use ILIAS\MetaData\Editor\Dictionary\DictionaryInterface;
 use ILIAS\MetaData\Paths\Navigator\NavigatorFactoryInterface;
 use ILIAS\MetaData\Paths\PathInterface;
+use ILIAS\MetaData\PresentationUtilities\UtilitiesInterface;
 
 class Elements implements ElementsInterface
 {

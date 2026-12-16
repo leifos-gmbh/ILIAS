@@ -26,7 +26,7 @@ use ILIAS\UI\Component\Link\Link;
 use ILIAS\ResourceStorage\Services as IRSS;
 use ILIAS\UI\Component\Link\Relationship;
 use ILIAS\UI\Component\Legacy\Content;
-use ILIAS\MetaData\Presentation\UtilitiesInterface as Presentation;
+use ILIAS\MetaData\PresentationUtilities\UtilitiesInterface as Presentation;
 
 class Renderer implements RendererInterface
 {

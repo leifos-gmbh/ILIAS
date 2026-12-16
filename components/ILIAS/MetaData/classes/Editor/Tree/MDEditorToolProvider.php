@@ -85,7 +85,7 @@ class MDEditorToolProvider extends AbstractDynamicToolProvider
         $identification = $id_generator('system_styles_tree');
         $hashed = $this->hash($identification->serialize());
 
-        $lng = $this->services->presentation()->utilities();
+        $lng = $this->services->presentationUtilities()->utilities();
 
         return $this->factory
             ->tool($identification)

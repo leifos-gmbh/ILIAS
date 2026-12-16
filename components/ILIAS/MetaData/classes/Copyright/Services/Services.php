@@ -23,6 +23,7 @@ namespace ILIAS\MetaData\Copyright\Services;
 use ILIAS\DI\Container as GlobalContainer;
 use ILIAS\MetaData\Search\Services\Services as SearchServices;
 use ILIAS\MetaData\Paths\Services\Services as PathsServices;
+use ILIAS\MetaData\PresentationUtilities\Services\Services as PresentationUtilitiesServices;
 use ILIAS\MetaData\Copyright\RepositoryInterface;
 use ILIAS\MetaData\Copyright\DatabaseRepository;
 use ILIAS\MetaData\Copyright\RendererInterface;
@@ -47,7 +48,8 @@ class Services
     public function __construct(
         protected GlobalContainer $dic,
         protected SearchServices $search_services,
-        protected PathsServices $paths_services
+        protected PathsServices $paths_services,
+        protected PresentationUtilitiesServices $presentation_utilities_services
     ) {
     }
 
@@ -63,11 +65,7 @@ class Services
         return $this->renderer ??= new Renderer(
             $this->dic->ui()->factory(),
             $this->dic->resourceStorage(),
-            new \ILIAS\MetaData\Presentation\Utilities(
-                $this->dic->language(),
-                $this->dic->user(),
-                $this->dic->refinery()
-            )
+            $this->presentation_utilities_services->utilities()
         );
     }
 
@@ -91,11 +89,7 @@ class Services
         return $this->input_factory ??= new InputFactory(
             $this->repository(),
             $this->identifiersHandler(),
-            new \ILIAS\MetaData\Presentation\Utilities(
-                $this->dic->language(),
-                $this->dic->user(),
-                $this->dic->refinery()
-            ),
+            $this->presentation_utilities_services->utilities(),
             $this->dic->ui()->factory(),
             $this->dic->refinery()
         );

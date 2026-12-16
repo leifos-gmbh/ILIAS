@@ -70,7 +70,7 @@ class ilMDVocabulariesGUI
         $this->vocab_manager = $services->vocabularies()->manager();
         $this->presentation = new Presentation(
             $services->presentation()->elements(),
-            $services->presentation()->utilities(),
+            $services->presentationUtilities()->utilities(),
             $services->vocabularies()->presentation(),
             $services->vocabularies()->slotHandler(),
             $services->structure()->structure(),

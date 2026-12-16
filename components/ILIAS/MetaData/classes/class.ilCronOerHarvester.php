@@ -24,7 +24,7 @@ use ILIAS\MetaData\OERHarvester\CronJob\Results\Wrapper as ResultWrapper;
 use ILIAS\Cron\Job\JobResult;
 use ILIAS\Cron\CronJob;
 use ILIAS\MetaData\Services\InternalServices;
-use ILIAS\MetaData\Presentation\UtilitiesInterface as PresentationUtilities;
+use ILIAS\MetaData\PresentationUtilities\UtilitiesInterface as PresentationUtilities;
 
 /**
  * Cron job for definition for oer harvesting
@@ -46,7 +46,7 @@ class ilCronOerHarvester extends CronJob
         $internal_services = new InternalServices($DIC);
 
         $this->logger = $internal_services->dic()->logger()->meta();
-        $this->presentation_utilities = $internal_services->presentation()->utilities();
+        $this->presentation_utilities = $internal_services->presentationUtilities()->utilities();
         $this->publishing_services = $internal_services->OERHarvester();
     }
 

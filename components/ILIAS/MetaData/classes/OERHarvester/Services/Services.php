@@ -21,7 +21,7 @@ declare(strict_types=1);
 namespace ILIAS\MetaData\OERHarvester\Services;
 
 use ILIAS\DI\Container as GlobalContainer;
-use ILIAS\MetaData\Presentation\Services\Services as PresentationServices;
+use ILIAS\MetaData\PresentationUtilities\Services\Services as PresentationUtilitiesServices;
 use ILIAS\MetaData\Copyright\Services\Services as CopyrightServices;
 use ILIAS\MetaData\Paths\Services\Services as PathServices;
 use ILIAS\MetaData\Repository\Services\Services as RepositoryServices;
@@ -65,7 +65,7 @@ class Services
 
     public function __construct(
         protected GlobalContainer $dic,
-        protected PresentationServices $presentation_services,
+        protected PresentationUtilitiesServices $presentation_utilities_services,
         protected CopyrightServices $copyright_services,
         protected PathServices $path_services,
         protected RepositoryServices $repository_services,
@@ -103,11 +103,11 @@ class Services
             ),
             new ContentFactory(
                 $this->dic->ui()->factory(),
-                $this->presentation_services->utilities(),
+                $this->presentation_utilities_services->utilities(),
                 $this->linkFactory(),
                 $this->copyright_services->repository()
             ),
-            $this->presentation_services->utilities(),
+            $this->presentation_utilities_services->utilities(),
             $this->stateInfoFetcher(),
             $this->publisher(),
             $this->settings(),
@@ -139,7 +139,7 @@ class Services
             $this->dic->ui()->factory(),
             new DataFactory(),
             $this->linkFactory(),
-            $this->presentation_services->utilities()
+            $this->presentation_utilities_services->utilities()
         );
     }
 

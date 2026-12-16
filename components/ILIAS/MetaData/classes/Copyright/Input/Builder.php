@@ -26,7 +26,7 @@ use ILIAS\UI\Factory as UIFactory;
 use ILIAS\Refinery\Factory as Refinery;
 use ILIAS\MetaData\Repository\IdentifierHandler\IdentifierHandlerInterface;
 use ILIAS\MetaData\Copyright\Identifiers\HandlerInterface;
-use ILIAS\MetaData\Presentation\UtilitiesInterface as Presentation;
+use ILIAS\MetaData\PresentationUtilities\UtilitiesInterface as Presentation;
 use ILIAS\UI\Component\Input\Container\Form\FormInput;
 use ILIAS\MetaData\Copyright\EntryInterface;
 

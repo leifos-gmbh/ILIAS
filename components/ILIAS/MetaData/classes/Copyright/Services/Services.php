@@ -62,7 +62,12 @@ class Services
     {
         return $this->renderer ??= new Renderer(
             $this->dic->ui()->factory(),
-            $this->dic->resourceStorage()
+            $this->dic->resourceStorage(),
+            new \ILIAS\MetaData\Presentation\Utilities(
+                $this->dic->language(),
+                $this->dic->user(),
+                $this->dic->refinery()
+            )
         );
     }
 

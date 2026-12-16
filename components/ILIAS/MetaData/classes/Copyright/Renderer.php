@@ -26,20 +26,17 @@ use ILIAS\UI\Component\Link\Link;
 use ILIAS\ResourceStorage\Services as IRSS;
 use ILIAS\UI\Component\Link\Relationship;
 use ILIAS\UI\Component\Legacy\Content;
+use ILIAS\MetaData\Presentation\UtilitiesInterface as Presentation;
 
 class Renderer implements RendererInterface
 {
     protected const string FALLBACK_IMG = 'copyrights\all_rights_reserved.svg';
 
-    protected Factory $factory;
-    protected IRSS $irss;
-
     public function __construct(
-        Factory $factory,
-        IRSS $irss
+        protected Factory $factory,
+        protected IRSS $irss,
+        protected Presentation $presentation
     ) {
-        $this->factory = $factory;
-        $this->irss = $irss;
     }
 
     /**
@@ -156,7 +153,11 @@ class Renderer implements RendererInterface
 
     protected function customIcon(string $src, string $alt): Icon
     {
-        return $this->factory->symbol()->icon()->custom($src, $alt, Icon::MEDIUM);
+        return $this->factory->symbol()->icon()->custom(
+            $src,
+            $this->presentation->sanitizeForHTML($alt),
+            Icon::MEDIUM
+        );
     }
 
     protected function standardLink(
@@ -165,7 +166,10 @@ class Renderer implements RendererInterface
         ?Relationship $relationship,
         bool $disabled
     ): Link {
-        $link = $this->factory->link()->standard($label, $action);
+        $link = $this->factory->link()->standard(
+            $this->presentation->sanitizeForHTML($label),
+            $action
+        );
         if ($relationship !== null) {
             $link = $link->withAdditionalRelationshipToReferencedResource($relationship);
         }
@@ -177,7 +181,7 @@ class Renderer implements RendererInterface
 
     protected function textInLegacy(string $text): Content
     {
-        return $this->factory->legacy()->content($text);
+        return $this->factory->legacy()->content($this->presentation->sanitizeForHTML($text));
     }
 
     protected function getSourceFromIRSS(string $string_id): string

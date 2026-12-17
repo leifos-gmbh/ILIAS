@@ -122,6 +122,7 @@ class InternalServices
             $this->repository_services,
             $this->manipulator_services,
             $this->presentation_services,
+            $this->presentation_utilities_services,
             $this->vocabularies_services,
             $this->data_helper_services,
             $this->copyright_services,

@@ -27,6 +27,7 @@ use ILIAS\MetaData\Structure\Services\Services as StructureServices;
 use ILIAS\MetaData\Repository\Services\Services as RepositoryServices;
 use ILIAS\MetaData\Manipulator\Services\Services as ManipulatorServices;
 use ILIAS\MetaData\Presentation\Services\Services as PresentationServices;
+use ILIAS\MetaData\PresentationUtilities\Services\Services as PresentationUtilitiesServices;
 use ILIAS\MetaData\Vocabularies\Services\Services as VocabulariesServices;
 use ILIAS\MetaData\Editor\Full\Services\Services as FullEditorServices;
 use ILIAS\MetaData\Editor\Digest\Services\Services as DigestServices;
@@ -46,6 +47,7 @@ class Services
         protected RepositoryServices $repository_services,
         protected ManipulatorServices $manipulator_services,
         protected PresentationServices $presentation_services,
+        protected PresentationUtilitiesServices $presentation_utilities_services,
         protected VocabulariesServices $vocabularies_services,
         protected DataHelperServices $data_helper_services,
         protected CopyrightServices $copyright_services,
@@ -85,6 +87,7 @@ class Services
             $this->repository_services,
             $this->manipulator_services,
             $this->presentation_services,
+            $this->presentation_utilities_services,
             $this->vocabularies_services
         );
     }
